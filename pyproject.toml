@@ -1,0 +1,21 @@
+[project]
+name = "powerbi-mcp"
+version = "0.1.0"
+description = "Local Power BI MCP server: read .pbix files, generate .pbip (TMDL) projects openable in Power BI Desktop."
+readme = "README.md"
+# pbixray ships wheels for 3.8-3.13 only
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastmcp>=3.4.11",
+    "openpyxl>=3.1",
+    "pbixray>=0.15.5",
+    "pandas>=2.2",
+]
+
+[project.scripts]
+powerbi-mcp = "powerbi_mcp:main"            # stdio (for Vibe/MCP clients)
+powerbi-mcp-http = "powerbi_mcp:main_http"  # streamable HTTP on 127.0.0.1:8003
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
